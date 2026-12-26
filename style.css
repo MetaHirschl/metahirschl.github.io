@@ -286,3 +286,46 @@ main section:last-child { border-bottom: 0; }
     .portfolio { padding-top: 38px; }
     .portfolio-quote { padding: 20px; font-size: 21px; }
 }
+
+/* Portraits and notebook photographs, kept in their original proportions. */
+.about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+.about-portrait { max-width: 290px; }
+.notebook-quote {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 24px;
+    align-items: center;
+    background: var(--celadon);
+    padding: 23px 27px;
+    margin: 0 0 24px;
+}
+.notebook-quote .portfolio-quote { padding: 0; margin: 0; }
+.notebook-quote figcaption { margin-top: 4px; }
+.illustrated-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 205px);
+    gap: 26px;
+    align-items: start;
+}
+.work-photo { max-width: 205px; }
+.teaching-photo { max-width: 180px; justify-self: end; }
+.work-closing {
+    color: var(--green);
+    border-top: 1px solid var(--jade);
+    padding-top: 7px;
+}
+.explorations { max-width: 740px; padding: 56px 0 44px; }
+.explorations .closing { margin-top: 25px; color: var(--green); font-size: 23px; }
+@media (max-width: 620px) {
+    .about-intro, .illustrated-entry { grid-template-columns: 1fr; gap: 18px; }
+    .about-portrait { max-width: min(100%, 290px); }
+    .work-photo { max-width: min(100%, 205px); justify-self: start; }
+    .notebook-quote { grid-template-columns: minmax(0, 1fr) 76px; padding: 18px; gap: 13px; }
+    .notebook-quote .portfolio-quote { font-size: 19px; }
+    .explorations { padding-top: 38px; }
+}

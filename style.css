@@ -1,0 +1,192 @@
+/* Shared typography and palette for Meta Chaya Hirschl's website. */
+@font-face {
+    font-family: "Libre Baskerville";
+    src: local("Libre Baskerville"),
+         url("LibreBaskerville.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --ivory: #faf9f4;
+    --celadon: #dcece2;
+    --jade: #a8c4b2;
+    --green: #315d49;
+    --ink: #29332c;
+    --muted: #53665a;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: 24px; }
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--ivory);
+    font-family: "Libre Baskerville", Baskerville, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+a { color: var(--green); text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+h1, h2, h3, p { margin-top: 0; }
+
+.page {
+    width: min(100% - 56px, 1060px);
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 26px 0 20px;
+    border-bottom: 1px solid var(--jade);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    font-size: 15px;
+    color: var(--green);
+    text-decoration: none;
+}
+
+nav a:hover, nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    gap: 44px;
+    align-items: center;
+    padding: 64px 0 46px;
+}
+
+h1 {
+    font-size: clamp(34px, 4.2vw, 48px);
+    letter-spacing: -0.033em;
+    font-weight: 400;
+    line-height: 1.16;
+    color: var(--green);
+    margin-bottom: 14px;
+}
+
+.role {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 26px;
+}
+
+.opening {
+    font-size: clamp(21px, 2.1vw, 25px);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.read-more { font-size: 15px; margin: 0; }
+
+figure { margin: 0; }
+
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+figcaption {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.quote {
+    background: var(--celadon);
+    padding: 25px 32px;
+    margin: 0 0 6px;
+    font-size: clamp(20px, 2.3vw, 25px);
+    line-height: 1.5;
+    color: var(--green);
+}
+
+section {
+    padding: 37px 0;
+    border-bottom: 1px solid var(--jade);
+}
+
+h2 {
+    color: var(--green);
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.reading-width { max-width: 740px; }
+
+.work-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 27px 35px;
+}
+
+.work-list p, section p:last-child { margin-bottom: 0; }
+
+.about {
+    max-width: 740px;
+    padding: 56px 0 44px;
+}
+
+.about h1 { margin-bottom: 20px; }
+.about h2 { margin: 40px 0 15px; }
+.about p { margin-bottom: 22px; }
+
+.about .closing {
+    color: var(--green);
+    font-size: 23px;
+}
+
+footer {
+    border-top: 1px solid var(--jade);
+    padding: 24px 0 40px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 24px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+main section:last-child { border-bottom: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+
+@media (max-width: 760px) {
+    .page { width: min(100% - 40px, 1060px); }
+    header { justify-content: flex-start; }
+    nav { gap: 17px; }
+    .hero { grid-template-columns: 1fr; padding: 44px 0 30px; gap: 28px; }
+    .hero figure { max-width: 640px; }
+    .quote { padding: 22px; }
+    .about { padding-top: 38px; }
+    section { padding: 30px 0; }
+}

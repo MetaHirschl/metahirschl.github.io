@@ -190,3 +190,55 @@ main section:last-child { border-bottom: 0; }
     .about { padding-top: 38px; }
     section { padding: 30px 0; }
 }
+
+/* Noticing: quiet photographic essays with their original proportions. */
+.noticing-intro {
+    max-width: 720px;
+    padding: 56px 0 22px;
+}
+
+.noticing-intro p { margin-bottom: 0; }
+
+.photo-essay {
+    padding: 24px 0 44px;
+    border: 0;
+}
+
+.photo-essay h2 { margin-bottom: 25px; }
+
+.photo-pair {
+    display: grid;
+    gap: 30px;
+    align-items: start;
+    margin-bottom: 30px;
+}
+
+.photo-pair.shore { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); align-items: center; }
+.photo-pair.wharf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.photo-pair figure { margin: 0; min-width: 0; }
+
+.photo-pair figcaption {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-top: 10px;
+}
+
+.photo-credit {
+    margin-top: 35px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.noticing-link { margin-top: 16px; }
+
+@media (max-width: 760px) {
+    .noticing-intro { padding-top: 38px; }
+    .photo-pair.shore, .photo-pair.wharf {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .photo-pair.shore figure:nth-child(2) {
+        max-width: 460px;
+    }
+}

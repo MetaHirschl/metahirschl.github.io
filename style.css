@@ -88,6 +88,14 @@ h1 {
     margin-bottom: 14px;
 }
 
+.manifesto {
+    font-size: clamp(23px, 2.4vw, 30px);
+    line-height: 1.35;
+    font-style: italic;
+    color: var(--green);
+    margin: 0 0 16px;
+}
+
 .role {
     font-size: 17px;
     color: var(--muted);
@@ -334,4 +342,20 @@ main section:last-child { border-bottom: 0; }
     .notebook-quote { grid-template-columns: minmax(0, 1fr) 76px; padding: 18px; gap: 13px; }
     .notebook-quote .portfolio-quote { font-size: 19px; }
     .explorations { padding-top: 38px; }
+}
+
+/* Invitations to collaborate */
+.opportunity-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opportunity-list h3 a { color: var(--green); }
+.collaboration section { padding: 26px 0; }
+.collaboration-contact {
+    margin-top: 30px;
+    padding: 24px 28px;
+    background: var(--celadon);
+}
+.collaboration-contact h2 { margin-bottom: 12px; }
+.collaboration-contact p:last-child { margin-bottom: 0; }
+@media (max-width: 620px) {
+    .opportunity-list { grid-template-columns: 1fr; }
+    .collaboration-contact { padding: 20px; }
 }
